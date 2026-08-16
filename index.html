@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lexique — Flashcard francese</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="paper">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">Lx</span>
+          <div>
+            <h1>Lexique</h1>
+            <p>Francese ↔ Italiano</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nav-btn is-active" data-screen="home">Studio</button>
+          <button class="nav-btn" data-screen="browse">Elenco</button>
+          <button class="nav-btn" data-screen="stats">Progressi</button>
+        </nav>
+      </header>
+
+      <main>
+        <section id="screen-home" class="screen is-visible">
+          <div class="hero">
+            <p class="eyebrow">Dal dataset Lexique 4</p>
+            <h2>Allena il lessico francese con le flashcard.</h2>
+            <p class="lede">
+              Lemmi più frequenti del francese, con traduzione italiana,
+              genere, pronuncia e ripetizione spaziata.
+            </p>
+          </div>
+
+          <div class="setup">
+            <fieldset>
+              <legend>Direzione</legend>
+              <div class="pills" id="dir-pills">
+                <button class="pill is-on" data-dir="it2fr">Italiano → Francese</button>
+                <button class="pill" data-dir="fr2it">Francese → Italiano</button>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Livello</legend>
+              <div class="pills" id="level-pills">
+                <button class="pill is-on" data-level="all">Tutti</button>
+                <button class="pill" data-level="A1">A1</button>
+                <button class="pill" data-level="A2">A2</button>
+                <button class="pill" data-level="B1">B1</button>
+                <button class="pill" data-level="B2">B2</button>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Categoria</legend>
+              <div class="pills" id="pos-pills">
+                <button class="pill is-on" data-pos="all">Tutte</button>
+                <button class="pill" data-pos="NOM">Nomi</button>
+                <button class="pill" data-pos="VER">Verbi</button>
+                <button class="pill" data-pos="ADJ">Aggettivi</button>
+                <button class="pill" data-pos="ADV">Avverbi</button>
+                <button class="pill" data-pos="func">Grammatica</button>
+              </div>
+            </fieldset>
+
+            <label class="check">
+              <input type="checkbox" id="hide-slang" checked />
+              Nascondi termini volgari / molto familiari
+            </label>
+
+            <div class="session-row">
+              <label>
+                Carte per sessione
+                <select id="session-size">
+                  <option value="10">10</option>
+                  <option value="20" selected>20</option>
+                  <option value="30">30</option>
+                  <option value="50">50</option>
+                </select>
+              </label>
+              <p class="pool-count" id="pool-count"></p>
+            </div>
+
+            <div class="actions">
+              <button class="btn primary" id="start-due">Ripassa le scadenze</button>
+              <button class="btn ghost" id="start-new">Nuove parole</button>
+              <button class="btn ghost" id="start-mix">Sessione mista</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="screen-study" class="screen">
+          <div class="study-meta">
+            <button class="text-btn" id="quit-study">← Esci</button>
+            <p id="study-progress">1 / 20</p>
+            <p id="study-dir"></p>
+          </div>
+          <div class="progress-track"><div id="progress-bar"></div></div>
+
+          <article class="deck" id="deck">
+            <button class="card" id="card" aria-label="Gira la carta">
+              <div class="card-inner">
+                <div class="card-face front">
+                  <p class="card-kicker" id="front-kicker"></p>
+                  <p class="card-word" id="front-word"></p>
+                  <p class="card-hint" id="front-hint"></p>
+                  <p class="card-tap">Tocca o premi spazio per girare</p>
+                </div>
+                <div class="card-face back">
+                  <p class="card-kicker" id="back-kicker"></p>
+                  <p class="card-word" id="back-word"></p>
+                  <p class="card-ipa" id="back-ipa"></p>
+                  <p class="card-meta" id="back-meta"></p>
+                </div>
+              </div>
+            </button>
+            <button class="speak" id="speak" title="Ascolta il francese" hidden>♪</button>
+          </article>
+
+          <div class="rate" id="rate" hidden>
+            <button class="btn rate-no" data-rate="0">Non lo so</button>
+            <button class="btn rate-mid" data-rate="1">Quasi</button>
+            <button class="btn rate-yes" data-rate="2">Lo so</button>
+          </div>
+        </section>
+
+        <section id="screen-done" class="screen">
+          <div class="done-box">
+            <p class="eyebrow">Sessione finita</p>
+            <h2 id="done-title">Bravo.</h2>
+            <ul class="done-stats" id="done-stats"></ul>
+            <div class="actions">
+              <button class="btn primary" id="again">Altra sessione</button>
+              <button class="btn ghost" id="back-home">Torna all’inizio</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="screen-browse" class="screen">
+          <div class="browse-bar">
+            <input
+              id="search"
+              type="search"
+              placeholder="Cerca in francese o italiano…"
+            />
+            <p id="browse-count"></p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Francese</th>
+                  <th>Italiano</th>
+                  <th>Tipo</th>
+                  <th>Livello</th>
+                  <th>Stato</th>
+                </tr>
+              </thead>
+              <tbody id="browse-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="screen-stats" class="screen">
+          <div class="stats-grid" id="stats-grid"></div>
+          <button class="btn ghost danger" id="reset-progress">Azzera i progressi</button>
+        </section>
+      </main>
+    </div>
+    <script src="data/words.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,348 @@
+const STORE_KEY = "lexique-progress-v1";
+const FUNC_POS = new Set(["PRE", "CON", "PRO:per", "ART:def", "ART:ind", "ADJ:num"]);
+const VOWEL = /^[aeiouàâäæéèêëïîôœùûüyh]/i;
+
+const state = {
+  dir: "it2fr",
+  level: "all",
+  pos: "all",
+  hideSlang: true,
+  session: [],
+  index: 0,
+  flipped: false,
+  results: { no: 0, mid: 0, yes: 0 },
+  lastMode: "mix",
+};
+
+const $ = (id) => document.getElementById(id);
+
+function loadProgress() {
+  try {
+    return JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function saveProgress(progress) {
+  localStorage.setItem(STORE_KEY, JSON.stringify(progress));
+}
+
+function now() {
+  return Date.now();
+}
+
+function dayMs(n) {
+  return n * 24 * 60 * 60 * 1000;
+}
+
+function articleFr(word, genre) {
+  if (!genre) return word;
+  if (VOWEL.test(word)) return `l’${word}`;
+  return genre === "f" ? `la ${word}` : `le ${word}`;
+}
+
+function displayFr(card) {
+  if (card.pos === "NOM") return articleFr(card.fr, card.genre);
+  return card.fr;
+}
+
+function filteredWords() {
+  return WORDS.filter((w) => {
+    if (state.hideSlang && w.slang) return false;
+    if (state.level !== "all" && w.level !== state.level) return false;
+    if (state.pos === "func") return FUNC_POS.has(w.pos);
+    if (state.pos !== "all" && w.pos !== state.pos) return false;
+    return true;
+  });
+}
+
+function progressOf(card, progress) {
+  return progress[card.id] || { box: 0, due: 0, seen: 0, known: 0 };
+}
+
+function statusLabel(card, progress) {
+  const p = progressOf(card, progress);
+  if (!p.seen) return "nuova";
+  if (p.box >= 3) return "acquisita";
+  if (p.due <= now()) return "da ripassare";
+  return "in corso";
+}
+
+function pickSession(mode) {
+  const progress = loadProgress();
+  const pool = filteredWords();
+  const size = Number($("session-size").value);
+  const due = [];
+  const fresh = [];
+  const rest = [];
+
+  for (const card of pool) {
+    const p = progressOf(card, progress);
+    if (!p.seen) fresh.push(card);
+    else if (p.due <= now()) due.push(card);
+    else rest.push(card);
+  }
+
+  const shuffle = (arr) => arr.sort(() => Math.random() - 0.5);
+  shuffle(due);
+  fresh.sort((a, b) => b.freq - a.freq);
+  shuffle(rest);
+
+  let picked = [];
+  if (mode === "due") picked = due;
+  else if (mode === "new") picked = fresh;
+  else picked = [...due, ...fresh, ...rest];
+
+  if (!picked.length) picked = shuffle(pool.slice());
+  return picked.slice(0, size);
+}
+
+function showScreen(name) {
+  document.querySelectorAll(".screen").forEach((el) => el.classList.remove("is-visible"));
+  $(`screen-${name}`).classList.add("is-visible");
+  document.querySelectorAll(".nav-btn").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.screen === name);
+  });
+}
+
+function updatePoolCount() {
+  const n = filteredWords().length;
+  $("pool-count").textContent = `${n} carte disponibili`;
+}
+
+function startSession(mode) {
+  state.lastMode = mode;
+  state.session = pickSession(mode);
+  state.index = 0;
+  state.results = { no: 0, mid: 0, yes: 0 };
+  if (!state.session.length) {
+    $("pool-count").textContent = "Nessuna carta con questi filtri.";
+    return;
+  }
+  showScreen("study");
+  renderCard();
+}
+
+function currentCard() {
+  return state.session[state.index];
+}
+
+function renderCard() {
+  const card = currentCard();
+  state.flipped = false;
+  $("card").classList.remove("is-flipped");
+  $("rate").hidden = true;
+  $("speak").hidden = false;
+
+  const total = state.session.length;
+  $("study-progress").textContent = `${state.index + 1} / ${total}`;
+  $("progress-bar").style.width = `${(state.index / total) * 100}%`;
+  $("study-dir").textContent =
+    state.dir === "it2fr" ? "Italiano → Francese" : "Francese → Italiano";
+
+  const fr = displayFr(card);
+  const gender = card.genre === "m" ? "maschile" : card.genre === "f" ? "femminile" : "";
+  const hint = [card.posIt, gender, card.level].filter(Boolean).join(" · ");
+
+  if (state.dir === "it2fr") {
+    $("front-kicker").textContent = "Italiano";
+    $("front-word").textContent = card.it;
+    $("front-hint").textContent = hint;
+    $("back-kicker").textContent = "Francese";
+    $("back-word").textContent = fr;
+  } else {
+    $("front-kicker").textContent = "Francese";
+    $("front-word").textContent = fr;
+    $("front-hint").textContent = hint;
+    $("back-kicker").textContent = "Italiano";
+    $("back-word").textContent = card.it;
+  }
+
+  $("back-ipa").textContent = card.ipa ? `/${card.ipa}/` : "";
+  $("back-meta").textContent = hint;
+}
+
+function flipCard() {
+  if (state.flipped) return;
+  state.flipped = true;
+  $("card").classList.add("is-flipped");
+  $("rate").hidden = false;
+}
+
+function speakFrench() {
+  const card = currentCard();
+  if (!card || !window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(card.fr);
+  utter.lang = "fr-FR";
+  utter.rate = 0.92;
+  const voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith("fr"));
+  if (voice) utter.voice = voice;
+  speechSynthesis.speak(utter);
+}
+
+function rateCard(score) {
+  const card = currentCard();
+  const progress = loadProgress();
+  const p = progressOf(card, progress);
+  p.seen += 1;
+  if (score === 2) {
+    p.known += 1;
+    p.box = Math.min(5, (p.box || 0) + 1);
+    p.due = now() + dayMs([1, 2, 4, 7, 15, 30][p.box]);
+    state.results.yes += 1;
+  } else if (score === 1) {
+    p.box = Math.max(1, Math.min(p.box || 1, 2));
+    p.due = now() + dayMs(1);
+    state.results.mid += 1;
+  } else {
+    p.box = 0;
+    p.due = now();
+    state.results.no += 1;
+  }
+  progress[card.id] = p;
+  saveProgress(progress);
+
+  state.index += 1;
+  if (state.index >= state.session.length) finishSession();
+  else renderCard();
+}
+
+function finishSession() {
+  const { no, mid, yes } = state.results;
+  const total = no + mid + yes;
+  $("done-title").textContent = yes >= total * 0.7 ? "Bravo." : "Ancora un po’.";
+  $("done-stats").innerHTML = `
+    <li>Lo so: <strong>${yes}</strong></li>
+    <li>Quasi: <strong>${mid}</strong></li>
+    <li>Da rivedere: <strong>${no}</strong></li>
+  `;
+  $("progress-bar").style.width = "100%";
+  showScreen("done");
+}
+
+function renderBrowse() {
+  const progress = loadProgress();
+  const q = $("search").value.trim().toLowerCase();
+  const rows = filteredWords()
+    .filter((w) => {
+      if (!q) return true;
+      return w.fr.toLowerCase().includes(q) || w.it.toLowerCase().includes(q);
+    })
+    .slice(0, 250);
+
+  $("browse-count").textContent = `${rows.length} parole`;
+  $("browse-body").innerHTML = rows
+    .map((w) => {
+      const st = statusLabel(w, progress);
+      return `<tr>
+        <td><strong>${displayFr(w)}</strong></td>
+        <td>${w.it}</td>
+        <td>${w.posIt}</td>
+        <td>${w.level}</td>
+        <td>${st}</td>
+      </tr>`;
+    })
+    .join("");
+}
+
+function renderStats() {
+  const progress = loadProgress();
+  const all = WORDS.filter((w) => !(state.hideSlang && w.slang));
+  let seen = 0;
+  let known = 0;
+  let due = 0;
+  for (const w of all) {
+    const p = progressOf(w, progress);
+    if (p.seen) seen += 1;
+    if (p.box >= 3) known += 1;
+    if (p.seen && p.due <= now()) due += 1;
+  }
+  const pct = all.length ? Math.round((known / all.length) * 100) : 0;
+  $("stats-grid").innerHTML = `
+    <div class="stat-card"><span>Parole nel mazzo</span><strong>${all.length}</strong></div>
+    <div class="stat-card"><span>Già viste</span><strong>${seen}</strong></div>
+    <div class="stat-card"><span>Acquisite</span><strong>${known}</strong></div>
+    <div class="stat-card"><span>Da ripassare oggi</span><strong>${due}</strong></div>
+    <div class="stat-card"><span>Lessico consolidato</span><strong>${pct}%</strong></div>
+  `;
+}
+
+function bindPills(id, key) {
+  $(id).addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill");
+    if (!btn) return;
+    $(id).querySelectorAll(".pill").forEach((p) => p.classList.remove("is-on"));
+    btn.classList.add("is-on");
+    state[key] = btn.dataset[key];
+    updatePoolCount();
+    if ($(id).closest("#screen-browse")) renderBrowse();
+  });
+}
+
+function init() {
+  bindPills("dir-pills", "dir");
+  bindPills("level-pills", "level");
+  bindPills("pos-pills", "pos");
+
+  $("hide-slang").addEventListener("change", (e) => {
+    state.hideSlang = e.target.checked;
+    updatePoolCount();
+    renderBrowse();
+    renderStats();
+  });
+
+  $("start-due").addEventListener("click", () => startSession("due"));
+  $("start-new").addEventListener("click", () => startSession("new"));
+  $("start-mix").addEventListener("click", () => startSession("mix"));
+  $("quit-study").addEventListener("click", () => showScreen("home"));
+  $("again").addEventListener("click", () => startSession(state.lastMode));
+  $("back-home").addEventListener("click", () => {
+    showScreen("home");
+    updatePoolCount();
+  });
+  $("card").addEventListener("click", flipCard);
+  $("speak").addEventListener("click", (e) => {
+    e.stopPropagation();
+    speakFrench();
+  });
+  $("rate").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-rate]");
+    if (!btn) return;
+    rateCard(Number(btn.dataset.rate));
+  });
+  $("search").addEventListener("input", renderBrowse);
+  $("reset-progress").addEventListener("click", () => {
+    if (confirm("Azzerare tutti i progressi salvati in questo browser?")) {
+      localStorage.removeItem(STORE_KEY);
+      renderStats();
+      renderBrowse();
+    }
+  });
+
+  document.querySelectorAll(".nav-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const screen = btn.dataset.screen;
+      if (screen === "browse") renderBrowse();
+      if (screen === "stats") renderStats();
+      showScreen(screen === "home" ? "home" : screen);
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!$("screen-study").classList.contains("is-visible")) return;
+    if (e.code === "Space") {
+      e.preventDefault();
+      if (!state.flipped) flipCard();
+    }
+    if (!state.flipped) return;
+    if (e.key === "1") rateCard(0);
+    if (e.key === "2") rateCard(1);
+    if (e.key === "3") rateCard(2);
+  });
+
+  updatePoolCount();
+}
+
+init();
