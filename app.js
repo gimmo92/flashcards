@@ -1,8 +1,5 @@
 const STORE_KEY = "lexique-progress-v1";
 const FUNC_POS = new Set(["PRE", "CON", "PRO:per", "ART:def", "ART:ind", "ADJ:num"]);
-if (Array.isArray(window.SUBJONCTIF)) {
-  window.WORDS = WORDS.concat(window.SUBJONCTIF);
-}
 const VOWEL = /^[aeiouàâäæéèêëïîôœùûüyh]/i;
 
 const state = {
@@ -237,6 +234,47 @@ function renderBrowse() {
     .join("");
 }
 
+function renderSubjonctif() {
+  const verbs = window.SUBJONCTIF_VERBS || [];
+  const q = $("subj-search").value.trim().toLowerCase();
+  const shown = verbs.filter((v) => {
+    if (!q) return true;
+    return (
+      v.fr.toLowerCase().includes(q) ||
+      v.it.toLowerCase().includes(q) ||
+      v.forms.some(([fr, it]) => fr.toLowerCase().includes(q) || it.toLowerCase().includes(q))
+    );
+  });
+
+  $("subj-count").textContent = `${shown.length} verbi`;
+  let lastGroup = "";
+  $("subj-list").innerHTML = shown
+    .map((v) => {
+      const groupHead =
+        v.group !== lastGroup
+          ? `<h3 class="subj-group">${(lastGroup = v.group)}</h3>`
+          : "";
+      const rows = v.forms
+        .map(
+          ([fr, it]) =>
+            `<tr><td><strong>${fr}</strong></td><td>${it}</td></tr>`
+        )
+        .join("");
+      return `${groupHead}
+        <article class="verb-card">
+          <header>
+            <h4>${v.fr}</h4>
+            <p>${v.it}</p>
+          </header>
+          <table>
+            <thead><tr><th>Francese</th><th>Italiano</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </article>`;
+    })
+    .join("");
+}
+
 function renderStats() {
   const progress = loadProgress();
   const all = WORDS.filter((w) => !(state.hideSlang && w.slang));
@@ -299,6 +337,7 @@ function init() {
     rateCard(Number(btn.dataset.rate));
   });
   $("search").addEventListener("input", renderBrowse);
+  $("subj-search").addEventListener("input", renderSubjonctif);
   $("reset-progress").addEventListener("click", () => {
     if (confirm("Azzerare tutti i progressi salvati in questo browser?")) {
       localStorage.removeItem(STORE_KEY);
@@ -311,6 +350,7 @@ function init() {
     btn.addEventListener("click", () => {
       const screen = btn.dataset.screen;
       if (screen === "browse") renderBrowse();
+      if (screen === "subj") renderSubjonctif();
       if (screen === "stats") renderStats();
       showScreen(screen === "home" ? "home" : screen);
     });
