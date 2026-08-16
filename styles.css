@@ -135,7 +135,6 @@ input {
 .pill,
 .btn,
 .text-btn,
-.speak,
 .card {
   border: 0;
   cursor: pointer;
@@ -345,18 +344,6 @@ input[type="search"] {
   position: absolute;
   bottom: 18px;
   font-size: 12px;
-}
-
-.speak {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 18px;
 }
 
 .rate {

@@ -1,5 +1,8 @@
 const STORE_KEY = "lexique-progress-v1";
 const FUNC_POS = new Set(["PRE", "CON", "PRO:per", "ART:def", "ART:ind", "ADJ:num"]);
+if (Array.isArray(window.SUBJONCTIF)) {
+  window.WORDS = WORDS.concat(window.SUBJONCTIF);
+}
 const VOWEL = /^[aeiouàâäæéèêëïîôœùûüyh]/i;
 
 const state = {
@@ -133,7 +136,6 @@ function renderCard() {
   state.flipped = false;
   $("card").classList.remove("is-flipped");
   $("rate").hidden = true;
-  $("speak").hidden = false;
 
   const total = state.session.length;
   $("study-progress").textContent = `${state.index + 1} / ${total}`;
@@ -168,18 +170,6 @@ function flipCard() {
   state.flipped = true;
   $("card").classList.add("is-flipped");
   $("rate").hidden = false;
-}
-
-function speakFrench() {
-  const card = currentCard();
-  if (!card || !window.speechSynthesis) return;
-  window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(card.fr);
-  utter.lang = "fr-FR";
-  utter.rate = 0.92;
-  const voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith("fr"));
-  if (voice) utter.voice = voice;
-  speechSynthesis.speak(utter);
 }
 
 function rateCard(score) {
@@ -303,10 +293,6 @@ function init() {
     updatePoolCount();
   });
   $("card").addEventListener("click", flipCard);
-  $("speak").addEventListener("click", (e) => {
-    e.stopPropagation();
-    speakFrench();
-  });
   $("rate").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-rate]");
     if (!btn) return;
