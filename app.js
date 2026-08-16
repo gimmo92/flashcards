@@ -1,6 +1,22 @@
 const STORE_KEY = "lexique-progress-v1";
 const FUNC_POS = new Set(["PRE", "CON", "PRO:per", "ART:def", "ART:ind", "ADJ:num"]);
 const VOWEL = /^[aeiouàâäæéèêëïîôœùûüyh]/i;
+const SUB_CARDS = (window.SUBJONCTIF_VERBS || []).flatMap((verb, vi) =>
+  verb.forms.map(([fr, it], fi) => ({
+    id: 2000 + vi * 10 + fi,
+    fr,
+    it,
+    pos: "SUB",
+    posIt: "congiuntivo",
+    genre: null,
+    ipa: null,
+    freq: 2000 - vi * 10 - fi,
+    slang: false,
+    level: verb.group.startsWith("Regolari") ? "A2" : "B1",
+    verb: verb.fr,
+    verbIt: verb.it,
+  }))
+);
 
 const state = {
   dir: "it2fr",
@@ -48,9 +64,11 @@ function displayFr(card) {
 }
 
 function filteredWords() {
-  return WORDS.filter((w) => {
+  const pool = state.pos === "SUB" ? SUB_CARDS : WORDS;
+  return pool.filter((w) => {
     if (state.hideSlang && w.slang) return false;
     if (state.level !== "all" && w.level !== state.level) return false;
+    if (state.pos === "SUB") return true;
     if (state.pos === "func") return FUNC_POS.has(w.pos);
     if (state.pos !== "all" && w.pos !== state.pos) return false;
     return true;
@@ -109,13 +127,11 @@ function showScreen(name) {
 function updatePoolCount() {
   const n = filteredWords().length;
   $("pool-count").textContent = `${n} carte disponibili`;
+  const link = $("open-subj-list");
+  if (link) link.hidden = state.pos !== "SUB";
 }
 
 function startSession(mode) {
-  if (state.pos === "SUB") {
-    openSubjonctif();
-    return;
-  }
   state.lastMode = mode;
   state.session = pickSession(mode);
   state.index = 0;
@@ -146,7 +162,8 @@ function renderCard() {
 
   const fr = displayFr(card);
   const gender = card.genre === "m" ? "maschile" : card.genre === "f" ? "femminile" : "";
-  const hint = [card.posIt, gender, card.level].filter(Boolean).join(" · ");
+  const verb = card.verb ? `${card.verb} / ${card.verbIt}` : "";
+  const hint = [card.posIt, verb, gender, card.level].filter(Boolean).join(" · ");
 
   if (state.dir === "it2fr") {
     $("front-kicker").textContent = "Italiano";
@@ -313,10 +330,6 @@ function bindPills(id, key) {
     $(id).querySelectorAll(".pill").forEach((p) => p.classList.remove("is-on"));
     btn.classList.add("is-on");
     state[key] = btn.dataset[key];
-    if (key === "pos" && btn.dataset.pos === "SUB") {
-      openSubjonctif();
-      return;
-    }
     updatePoolCount();
     if ($(id).closest("#screen-browse")) renderBrowse();
   });
@@ -334,6 +347,7 @@ function init() {
     renderStats();
   });
 
+  $("open-subj-list").addEventListener("click", openSubjonctif);
   $("start-due").addEventListener("click", () => startSession("due"));
   $("start-new").addEventListener("click", () => startSession("new"));
   $("start-mix").addEventListener("click", () => startSession("mix"));
