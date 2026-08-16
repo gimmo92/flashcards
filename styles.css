@@ -432,6 +432,20 @@ input[type="search"] {
   color: var(--muted);
 }
 
+.verb-tenses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.tense-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
 .table-wrap {
   overflow: auto;
   border-radius: 16px;
@@ -493,5 +507,9 @@ th {
   .card-inner,
   .card-face {
     min-height: 300px;
+  }
+
+  .verb-tenses {
+    grid-template-columns: 1fr;
   }
 }

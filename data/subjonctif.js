@@ -3,7 +3,7 @@ window.SUBJONCTIF_VERBS = [
     fr: "être",
     it: "essere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je sois", "che io sia"],
       ["que tu sois", "che tu sia"],
       ["qu’il / elle soit", "che lui / lei sia"],
@@ -11,12 +11,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous soyez", "che voi siate"],
       ["qu’ils / elles soient", "che loro siano"],
     ],
+    imperfect: [
+      ["que je fusse", "che io fossi"],
+      ["que tu fusses", "che tu fossi"],
+      ["qu’il / elle fût", "che lui / lei fosse"],
+      ["que nous fussions", "che noi fossimo"],
+      ["que vous fussiez", "che voi foste"],
+      ["qu’ils / elles fussent", "che loro fossero"],
+    ],
   },
   {
     fr: "avoir",
     it: "avere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que j’aie", "che io abbia"],
       ["que tu aies", "che tu abbia"],
       ["qu’il / elle ait", "che lui / lei abbia"],
@@ -24,12 +32,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous ayez", "che voi abbiate"],
       ["qu’ils / elles aient", "che loro abbiano"],
     ],
+    imperfect: [
+      ["que j’eusse", "che io avessi"],
+      ["que tu eusses", "che tu avessi"],
+      ["qu’il / elle eût", "che lui / lei avesse"],
+      ["que nous eussions", "che noi avessimo"],
+      ["que vous eussiez", "che voi aveste"],
+      ["qu’ils / elles eussent", "che loro avessero"],
+    ],
   },
   {
     fr: "aller",
     it: "andare",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que j’aille", "che io vada"],
       ["que tu ailles", "che tu vada"],
       ["qu’il / elle aille", "che lui / lei vada"],
@@ -37,12 +53,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous alliez", "che voi andiate"],
       ["qu’ils / elles aillent", "che loro vadano"],
     ],
+    imperfect: [
+      ["que j’allasse", "che io andassi"],
+      ["que tu allasses", "che tu andassi"],
+      ["qu’il / elle allât", "che lui / lei andasse"],
+      ["que nous allassions", "che noi andassimo"],
+      ["que vous allassiez", "che voi andaste"],
+      ["qu’ils / elles allassent", "che loro andassero"],
+    ],
   },
   {
     fr: "faire",
     it: "fare",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je fasse", "che io faccia"],
       ["que tu fasses", "che tu faccia"],
       ["qu’il / elle fasse", "che lui / lei faccia"],
@@ -50,12 +74,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous fassiez", "che voi facciate"],
       ["qu’ils / elles fassent", "che loro facciano"],
     ],
+    imperfect: [
+      ["que je fisse", "che io facessi"],
+      ["que tu fisses", "che tu facessi"],
+      ["qu’il / elle fît", "che lui / lei facesse"],
+      ["que nous fissions", "che noi facessimo"],
+      ["que vous fissiez", "che voi faceste"],
+      ["qu’ils / elles fissent", "che loro facessero"],
+    ],
   },
   {
     fr: "pouvoir",
     it: "potere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je puisse", "che io possa"],
       ["que tu puisses", "che tu possa"],
       ["qu’il / elle puisse", "che lui / lei possa"],
@@ -63,12 +95,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous puissiez", "che voi possiate"],
       ["qu’ils / elles puissent", "che loro possano"],
     ],
+    imperfect: [
+      ["que je pusse", "che io potessi"],
+      ["que tu pusses", "che tu potessi"],
+      ["qu’il / elle pût", "che lui / lei potesse"],
+      ["que nous pussions", "che noi potessimo"],
+      ["que vous pussiez", "che voi poteste"],
+      ["qu’ils / elles pussent", "che loro potessero"],
+    ],
   },
   {
     fr: "vouloir",
     it: "volere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je veuille", "che io voglia"],
       ["que tu veuilles", "che tu voglia"],
       ["qu’il / elle veuille", "che lui / lei voglia"],
@@ -76,12 +116,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous vouliez", "che voi vogliate"],
       ["qu’ils / elles veuillent", "che loro vogliano"],
     ],
+    imperfect: [
+      ["que je voulusse", "che io volessi"],
+      ["que tu voulusses", "che tu volessi"],
+      ["qu’il / elle voulût", "che lui / lei volesse"],
+      ["que nous voulussions", "che noi volessimo"],
+      ["que vous voulussiez", "che voi voleste"],
+      ["qu’ils / elles voulussent", "che loro volessero"],
+    ],
   },
   {
     fr: "savoir",
     it: "sapere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je sache", "che io sappia"],
       ["que tu saches", "che tu sappia"],
       ["qu’il / elle sache", "che lui / lei sappia"],
@@ -89,12 +137,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous sachiez", "che voi sappiate"],
       ["qu’ils / elles sachent", "che loro sappiano"],
     ],
+    imperfect: [
+      ["que je susse", "che io sapessi"],
+      ["que tu susses", "che tu sapessi"],
+      ["qu’il / elle sût", "che lui / lei sapesse"],
+      ["que nous sussions", "che noi sapessimo"],
+      ["que vous sussiez", "che voi sapeste"],
+      ["qu’ils / elles sussent", "che loro sapessero"],
+    ],
   },
   {
     fr: "devoir",
     it: "dovere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je doive", "che io debba"],
       ["que tu doives", "che tu debba"],
       ["qu’il / elle doive", "che lui / lei debba"],
@@ -102,18 +158,27 @@ window.SUBJONCTIF_VERBS = [
       ["que vous deviez", "che voi dobbiate"],
       ["qu’ils / elles doivent", "che loro debbano"],
     ],
+    imperfect: [
+      ["que je dusse", "che io dovessi"],
+      ["que tu dusses", "che tu dovessi"],
+      ["qu’il / elle dût", "che lui / lei dovesse"],
+      ["que nous dussions", "che noi dovessimo"],
+      ["que vous dussiez", "che voi doveste"],
+      ["qu’ils / elles dussent", "che loro dovessero"],
+    ],
   },
   {
     fr: "falloir",
     it: "bisognare",
     group: "Irregolari",
-    forms: [["qu’il faille", "che sia necessario"]],
+    present: [["qu’il faille", "che sia necessario"]],
+    imperfect: [["qu’il fallût", "che fosse necessario"]],
   },
   {
     fr: "venir",
     it: "venire",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je vienne", "che io venga"],
       ["que tu viennes", "che tu venga"],
       ["qu’il / elle vienne", "che lui / lei venga"],
@@ -121,12 +186,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous veniez", "che voi veniate"],
       ["qu’ils / elles viennent", "che loro vengano"],
     ],
+    imperfect: [
+      ["que je vinsse", "che io venissi"],
+      ["que tu vinsses", "che tu venissi"],
+      ["qu’il / elle vînt", "che lui / lei venisse"],
+      ["que nous vinssions", "che noi venissimo"],
+      ["que vous vinssiez", "che voi veniste"],
+      ["qu’ils / elles vinssent", "che loro venissero"],
+    ],
   },
   {
     fr: "tenir",
     it: "tenere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je tienne", "che io tenga"],
       ["que tu tiennes", "che tu tenga"],
       ["qu’il / elle tienne", "che lui / lei tenga"],
@@ -134,12 +207,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous teniez", "che voi teniate"],
       ["qu’ils / elles tiennent", "che loro tengano"],
     ],
+    imperfect: [
+      ["que je tinsse", "che io tenessi"],
+      ["que tu tinsses", "che tu tenessi"],
+      ["qu’il / elle tînt", "che lui / lei tenesse"],
+      ["que nous tinssions", "che noi tenessimo"],
+      ["que vous tinssiez", "che voi teneste"],
+      ["qu’ils / elles tinssent", "che loro tenessero"],
+    ],
   },
   {
     fr: "prendre",
     it: "prendere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je prenne", "che io prenda"],
       ["que tu prennes", "che tu prenda"],
       ["qu’il / elle prenne", "che lui / lei prenda"],
@@ -147,12 +228,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous preniez", "che voi prendiate"],
       ["qu’ils / elles prennent", "che loro prendano"],
     ],
+    imperfect: [
+      ["que je prisse", "che io prendessi"],
+      ["que tu prisses", "che tu prendessi"],
+      ["qu’il / elle prît", "che lui / lei prendesse"],
+      ["que nous prissions", "che noi prendessimo"],
+      ["que vous prissiez", "che voi prendeste"],
+      ["qu’ils / elles prissent", "che loro prendessero"],
+    ],
   },
   {
     fr: "mettre",
     it: "mettere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je mette", "che io metta"],
       ["que tu mettes", "che tu metta"],
       ["qu’il / elle mette", "che lui / lei metta"],
@@ -160,12 +249,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous mettiez", "che voi mettiate"],
       ["qu’ils / elles mettent", "che loro mettano"],
     ],
+    imperfect: [
+      ["que je misse", "che io mettessi"],
+      ["que tu misses", "che tu mettessi"],
+      ["qu’il / elle mît", "che lui / lei mettesse"],
+      ["que nous missions", "che noi mettessimo"],
+      ["que vous missiez", "che voi metteste"],
+      ["qu’ils / elles missent", "che loro mettessero"],
+    ],
   },
   {
     fr: "dire",
     it: "dire",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je dise", "che io dica"],
       ["que tu dises", "che tu dica"],
       ["qu’il / elle dise", "che lui / lei dica"],
@@ -173,12 +270,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous disiez", "che voi diciate"],
       ["qu’ils / elles disent", "che loro dicano"],
     ],
+    imperfect: [
+      ["que je disse", "che io dicessi"],
+      ["que tu disses", "che tu dicessi"],
+      ["qu’il / elle dît", "che lui / lei dicesse"],
+      ["que nous dissions", "che noi dicessimo"],
+      ["que vous dissiez", "che voi diceste"],
+      ["qu’ils / elles dissent", "che loro dicessero"],
+    ],
   },
   {
     fr: "voir",
     it: "vedere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je voie", "che io veda"],
       ["que tu voies", "che tu veda"],
       ["qu’il / elle voie", "che lui / lei veda"],
@@ -186,12 +291,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous voyiez", "che voi vediate"],
       ["qu’ils / elles voient", "che loro vedano"],
     ],
+    imperfect: [
+      ["que je visse", "che io vedessi"],
+      ["que tu visses", "che tu vedessi"],
+      ["qu’il / elle vît", "che lui / lei vedesse"],
+      ["que nous vissions", "che noi vedessimo"],
+      ["que vous vissiez", "che voi vedeste"],
+      ["qu’ils / elles vissent", "che loro vedessero"],
+    ],
   },
   {
     fr: "croire",
     it: "credere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je croie", "che io creda"],
       ["que tu croies", "che tu creda"],
       ["qu’il / elle croie", "che lui / lei creda"],
@@ -199,12 +312,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous croyiez", "che voi crediate"],
       ["qu’ils / elles croient", "che loro credano"],
     ],
+    imperfect: [
+      ["que je crusse", "che io credessi"],
+      ["que tu crusses", "che tu credessi"],
+      ["qu’il / elle crût", "che lui / lei credesse"],
+      ["que nous crussions", "che noi credessimo"],
+      ["que vous crussiez", "che voi credeste"],
+      ["qu’ils / elles crussent", "che loro credessero"],
+    ],
   },
   {
     fr: "recevoir",
     it: "ricevere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je reçoive", "che io riceva"],
       ["que tu reçoives", "che tu riceva"],
       ["qu’il / elle reçoive", "che lui / lei riceva"],
@@ -212,12 +333,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous receviez", "che voi riceviate"],
       ["qu’ils / elles reçoivent", "che loro ricevano"],
     ],
+    imperfect: [
+      ["que je reçusse", "che io ricevessi"],
+      ["que tu reçusses", "che tu ricevessi"],
+      ["qu’il / elle reçût", "che lui / lei ricevesse"],
+      ["que nous reçussions", "che noi ricevessimo"],
+      ["que vous reçussiez", "che voi riceveste"],
+      ["qu’ils / elles reçussent", "che loro ricevessero"],
+    ],
   },
   {
     fr: "connaître",
     it: "conoscere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je connaisse", "che io conosca"],
       ["que tu connaisses", "che tu conosca"],
       ["qu’il / elle connaisse", "che lui / lei conosca"],
@@ -225,12 +354,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous connaissiez", "che voi conosciate"],
       ["qu’ils / elles connaissent", "che loro conoscano"],
     ],
+    imperfect: [
+      ["que je connusse", "che io conoscessi"],
+      ["que tu connusses", "che tu conoscessi"],
+      ["qu’il / elle connût", "che lui / lei conoscesse"],
+      ["que nous connussions", "che noi conoscessimo"],
+      ["que vous connussiez", "che voi conosceste"],
+      ["qu’ils / elles connussent", "che loro conoscessero"],
+    ],
   },
   {
     fr: "boire",
     it: "bere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je boive", "che io beva"],
       ["que tu boives", "che tu beva"],
       ["qu’il / elle boive", "che lui / lei beva"],
@@ -238,12 +375,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous buviez", "che voi beviate"],
       ["qu’ils / elles boivent", "che loro bevano"],
     ],
+    imperfect: [
+      ["que je busse", "che io bevessi"],
+      ["que tu busses", "che tu bevessi"],
+      ["qu’il / elle bût", "che lui / lei bevesse"],
+      ["que nous bussions", "che noi bevessimo"],
+      ["que vous bussiez", "che voi beveste"],
+      ["qu’ils / elles bussent", "che loro bevessero"],
+    ],
   },
   {
     fr: "écrire",
     it: "scrivere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que j’écrive", "che io scriva"],
       ["que tu écrives", "che tu scriva"],
       ["qu’il / elle écrive", "che lui / lei scriva"],
@@ -251,12 +396,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous écriviez", "che voi scriviate"],
       ["qu’ils / elles écrivent", "che loro scrivano"],
     ],
+    imperfect: [
+      ["que j’écrivisse", "che io scrivessi"],
+      ["que tu écrivisses", "che tu scrivessi"],
+      ["qu’il / elle écrivît", "che lui / lei scrivesse"],
+      ["que nous écrivissions", "che noi scrivessimo"],
+      ["que vous écrivissiez", "che voi scriveste"],
+      ["qu’ils / elles écrivissent", "che loro scrivessero"],
+    ],
   },
   {
     fr: "lire",
     it: "leggere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je lise", "che io legga"],
       ["que tu lises", "che tu legga"],
       ["qu’il / elle lise", "che lui / lei legga"],
@@ -264,12 +417,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous lisiez", "che voi leggiate"],
       ["qu’ils / elles lisent", "che loro leggano"],
     ],
+    imperfect: [
+      ["que je lusse", "che io leggessi"],
+      ["que tu lusses", "che tu leggessi"],
+      ["qu’il / elle lût", "che lui / lei leggesse"],
+      ["que nous lussions", "che noi leggessimo"],
+      ["que vous lussiez", "che voi leggeste"],
+      ["qu’ils / elles lussent", "che loro leggessero"],
+    ],
   },
   {
     fr: "ouvrir",
     it: "aprire",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que j’ouvre", "che io apra"],
       ["que tu ouvres", "che tu apra"],
       ["qu’il / elle ouvre", "che lui / lei apra"],
@@ -277,12 +438,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous ouvriez", "che voi apriate"],
       ["qu’ils / elles ouvrent", "che loro aprano"],
     ],
+    imperfect: [
+      ["que j’ouvrisse", "che io aprissi"],
+      ["que tu ouvrisses", "che tu aprissi"],
+      ["qu’il / elle ouvrît", "che lui / lei aprisse"],
+      ["que nous ouvrissions", "che noi aprissimo"],
+      ["que vous ouvrissiez", "che voi apriste"],
+      ["qu’ils / elles ouvrissent", "che loro aprissero"],
+    ],
   },
   {
     fr: "partir",
     it: "partire",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je parte", "che io parta"],
       ["que tu partes", "che tu parta"],
       ["qu’il / elle parte", "che lui / lei parta"],
@@ -290,12 +459,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous partiez", "che voi partiate"],
       ["qu’ils / elles partent", "che loro partano"],
     ],
+    imperfect: [
+      ["que je partisse", "che io partissi"],
+      ["que tu partisses", "che tu partissi"],
+      ["qu’il / elle partît", "che lui / lei partisse"],
+      ["que nous partissions", "che noi partissimo"],
+      ["que vous partissiez", "che voi partiste"],
+      ["qu’ils / elles partissent", "che loro partissero"],
+    ],
   },
   {
     fr: "sortir",
     it: "uscire",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je sorte", "che io esca"],
       ["que tu sortes", "che tu esca"],
       ["qu’il / elle sorte", "che lui / lei esca"],
@@ -303,12 +480,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous sortiez", "che voi usciate"],
       ["qu’ils / elles sortent", "che loro escano"],
     ],
+    imperfect: [
+      ["que je sortisse", "che io uscissi"],
+      ["que tu sortisses", "che tu uscissi"],
+      ["qu’il / elle sortît", "che lui / lei uscisse"],
+      ["que nous sortissions", "che noi uscissimo"],
+      ["que vous sortissiez", "che voi usciste"],
+      ["qu’ils / elles sortissent", "che loro uscissero"],
+    ],
   },
   {
     fr: "mourir",
     it: "morire",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je meure", "che io muoia"],
       ["que tu meures", "che tu muoia"],
       ["qu’il / elle meure", "che lui / lei muoia"],
@@ -316,12 +501,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous mouriez", "che voi moriate"],
       ["qu’ils / elles meurent", "che loro muoiano"],
     ],
+    imperfect: [
+      ["que je mourusse", "che io morissi"],
+      ["que tu mourusses", "che tu morissi"],
+      ["qu’il / elle mourût", "che lui / lei morisse"],
+      ["que nous mourussions", "che noi morissimo"],
+      ["que vous mourussiez", "che voi moriste"],
+      ["qu’ils / elles mourussent", "che loro morissero"],
+    ],
   },
   {
     fr: "courir",
     it: "correre",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je coure", "che io corra"],
       ["que tu coures", "che tu corra"],
       ["qu’il / elle coure", "che lui / lei corra"],
@@ -329,12 +522,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous couriez", "che voi corriate"],
       ["qu’ils / elles courent", "che loro corrano"],
     ],
+    imperfect: [
+      ["que je courusse", "che io corressi"],
+      ["que tu courusses", "che tu corressi"],
+      ["qu’il / elle courût", "che lui / lei corresse"],
+      ["que nous courussions", "che noi corressimo"],
+      ["que vous courussiez", "che voi correste"],
+      ["qu’ils / elles courussent", "che loro corressero"],
+    ],
   },
   {
     fr: "craindre",
     it: "temere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je craigne", "che io tema"],
       ["que tu craignes", "che tu tema"],
       ["qu’il / elle craigne", "che lui / lei tema"],
@@ -342,12 +543,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous craigniez", "che voi temiate"],
       ["qu’ils / elles craignent", "che loro temano"],
     ],
+    imperfect: [
+      ["que je craignisse", "che io temessi"],
+      ["que tu craignisses", "che tu temessi"],
+      ["qu’il / elle craignît", "che lui / lei temesse"],
+      ["que nous craignissions", "che noi temessimo"],
+      ["que vous craignissiez", "che voi temeste"],
+      ["qu’ils / elles craignissent", "che loro temessero"],
+    ],
   },
   {
     fr: "vivre",
     it: "vivere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je vive", "che io viva"],
       ["que tu vives", "che tu viva"],
       ["qu’il / elle vive", "che lui / lei viva"],
@@ -355,12 +564,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous viviez", "che voi viviate"],
       ["qu’ils / elles vivent", "che loro vivano"],
     ],
+    imperfect: [
+      ["que je vécusse", "che io vivessi"],
+      ["que tu vécusses", "che tu vivessi"],
+      ["qu’il / elle vécût", "che lui / lei vivesse"],
+      ["que nous vécussions", "che noi vivessimo"],
+      ["que vous vécussiez", "che voi viveste"],
+      ["qu’ils / elles vécussent", "che loro vivessero"],
+    ],
   },
   {
     fr: "suivre",
     it: "seguire",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je suive", "che io segua"],
       ["que tu suives", "che tu segua"],
       ["qu’il / elle suive", "che lui / lei segua"],
@@ -368,12 +585,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous suiviez", "che voi seguiate"],
       ["qu’ils / elles suivent", "che loro seguano"],
     ],
+    imperfect: [
+      ["que je suivisse", "che io seguissi"],
+      ["que tu suivisses", "che tu seguissi"],
+      ["qu’il / elle suivît", "che lui / lei seguisse"],
+      ["que nous suivissions", "che noi seguissimo"],
+      ["que vous suivissiez", "che voi seguiste"],
+      ["qu’ils / elles suivissent", "che loro seguissero"],
+    ],
   },
   {
     fr: "conduire",
     it: "guidare",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je conduise", "che io guidi"],
       ["que tu conduises", "che tu guidi"],
       ["qu’il / elle conduise", "che lui / lei guidi"],
@@ -381,12 +606,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous conduisiez", "che voi guidiate"],
       ["qu’ils / elles conduisent", "che loro guidino"],
     ],
+    imperfect: [
+      ["que je conduisisse", "che io guidassi"],
+      ["que tu conduisisses", "che tu guidassi"],
+      ["qu’il / elle conduisît", "che lui / lei guidasse"],
+      ["que nous conduisissions", "che noi guidassimo"],
+      ["que vous conduisissiez", "che voi guidaste"],
+      ["qu’ils / elles conduisissent", "che loro guidassero"],
+    ],
   },
   {
     fr: "naître",
     it: "nascere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je naisse", "che io nasca"],
       ["que tu naisses", "che tu nasca"],
       ["qu’il / elle naisse", "che lui / lei nasca"],
@@ -394,12 +627,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous naissiez", "che voi nasciate"],
       ["qu’ils / elles naissent", "che loro nascano"],
     ],
+    imperfect: [
+      ["que je naquisse", "che io nascessi"],
+      ["que tu naquisses", "che tu nascessi"],
+      ["qu’il / elle naquît", "che lui / lei nascesse"],
+      ["que nous naquissions", "che noi nascessimo"],
+      ["que vous naquissiez", "che voi nasceste"],
+      ["qu’ils / elles naquissent", "che loro nascessero"],
+    ],
   },
   {
     fr: "valoir",
     it: "valere",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que je vaille", "che io valga"],
       ["que tu vailles", "che tu valga"],
       ["qu’il / elle vaille", "che lui / lei valga"],
@@ -407,12 +648,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous valiez", "che voi valiate"],
       ["qu’ils / elles vaillent", "che loro valgano"],
     ],
+    imperfect: [
+      ["que je valusse", "che io valessi"],
+      ["que tu valusses", "che tu valessi"],
+      ["qu’il / elle valût", "che lui / lei valesse"],
+      ["que nous valussions", "che noi valessimo"],
+      ["que vous valussiez", "che voi valeste"],
+      ["qu’ils / elles valussent", "che loro valessero"],
+    ],
   },
   {
     fr: "envoyer",
     it: "inviare",
     group: "Irregolari",
-    forms: [
+    present: [
       ["que j’envoie", "che io invii"],
       ["que tu envoies", "che tu invii"],
       ["qu’il / elle envoie", "che lui / lei invii"],
@@ -420,12 +669,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous envoyiez", "che voi inviate"],
       ["qu’ils / elles envoient", "che loro inviino"],
     ],
+    imperfect: [
+      ["que j’envoyasse", "che io inviassi"],
+      ["que tu envoyasses", "che tu inviassi"],
+      ["qu’il / elle envoyât", "che lui / lei inviasse"],
+      ["que nous envoyassions", "che noi inviassimo"],
+      ["que vous envoyassiez", "che voi inviaste"],
+      ["qu’ils / elles envoyassent", "che loro inviassero"],
+    ],
   },
   {
     fr: "parler",
     it: "parlare",
     group: "Regolari -er",
-    forms: [
+    present: [
       ["que je parle", "che io parli"],
       ["que tu parles", "che tu parli"],
       ["qu’il / elle parle", "che lui / lei parli"],
@@ -433,12 +690,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous parliez", "che voi parliate"],
       ["qu’ils / elles parlent", "che loro parlino"],
     ],
+    imperfect: [
+      ["que je parlasse", "che io parlassi"],
+      ["que tu parlasses", "che tu parlassi"],
+      ["qu’il / elle parlât", "che lui / lei parlasse"],
+      ["que nous parlassions", "che noi parlassimo"],
+      ["que vous parlassiez", "che voi parlaste"],
+      ["qu’ils / elles parlassent", "che loro parlassero"],
+    ],
   },
   {
     fr: "aimer",
     it: "amare",
     group: "Regolari -er",
-    forms: [
+    present: [
       ["que j’aime", "che io ami"],
       ["que tu aimes", "che tu ami"],
       ["qu’il / elle aime", "che lui / lei ami"],
@@ -446,12 +711,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous aimiez", "che voi amiate"],
       ["qu’ils / elles aiment", "che loro amino"],
     ],
+    imperfect: [
+      ["que j’aimasse", "che io amassi"],
+      ["que tu aimasses", "che tu amassi"],
+      ["qu’il / elle aimât", "che lui / lei amasse"],
+      ["que nous aimassions", "che noi amassimo"],
+      ["que vous aimassiez", "che voi amaste"],
+      ["qu’ils / elles aimassent", "che loro amassero"],
+    ],
   },
   {
     fr: "manger",
     it: "mangiare",
     group: "Regolari -er",
-    forms: [
+    present: [
       ["que je mange", "che io mangi"],
       ["que tu manges", "che tu mangi"],
       ["qu’il / elle mange", "che lui / lei mangi"],
@@ -459,12 +732,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous mangiez", "che voi mangiate"],
       ["qu’ils / elles mangent", "che loro mangino"],
     ],
+    imperfect: [
+      ["que je mangeasse", "che io mangiassi"],
+      ["que tu mangeasses", "che tu mangiassi"],
+      ["qu’il / elle mangeât", "che lui / lei mangiasse"],
+      ["que nous mangeassions", "che noi mangiassimo"],
+      ["que vous mangeassiez", "che voi mangiaste"],
+      ["qu’ils / elles mangeassent", "che loro mangiassero"],
+    ],
   },
   {
     fr: "appeler",
     it: "chiamare",
     group: "Regolari -er",
-    forms: [
+    present: [
       ["que j’appelle", "che io chiami"],
       ["que tu appelles", "che tu chiami"],
       ["qu’il / elle appelle", "che lui / lei chiami"],
@@ -472,12 +753,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous appeliez", "che voi chiamiate"],
       ["qu’ils / elles appellent", "che loro chiamino"],
     ],
+    imperfect: [
+      ["que j’appelasse", "che io chiamassi"],
+      ["que tu appelasses", "che tu chiamassi"],
+      ["qu’il / elle appelât", "che lui / lei chiamasse"],
+      ["que nous appelassions", "che noi chiamassimo"],
+      ["que vous appelassiez", "che voi chiamaste"],
+      ["qu’ils / elles appelassent", "che loro chiamassero"],
+    ],
   },
   {
     fr: "acheter",
     it: "comprare",
     group: "Regolari -er",
-    forms: [
+    present: [
       ["que j’achète", "che io compri"],
       ["que tu achètes", "che tu compri"],
       ["qu’il / elle achète", "che lui / lei compri"],
@@ -485,12 +774,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous achetiez", "che voi compriate"],
       ["qu’ils / elles achètent", "che loro comprino"],
     ],
+    imperfect: [
+      ["que j’achetasse", "che io comprassi"],
+      ["que tu achetasses", "che tu comprassi"],
+      ["qu’il / elle achetât", "che lui / lei comprasse"],
+      ["que nous achetassions", "che noi comprassimo"],
+      ["que vous achetassiez", "che voi compraste"],
+      ["qu’ils / elles achetassent", "che loro comprassero"],
+    ],
   },
   {
     fr: "préférer",
     it: "preferire",
     group: "Regolari -er",
-    forms: [
+    present: [
       ["que je préfère", "che io preferisca"],
       ["que tu préfères", "che tu preferisca"],
       ["qu’il / elle préfère", "che lui / lei preferisca"],
@@ -498,12 +795,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous préfériez", "che voi preferiate"],
       ["qu’ils / elles préfèrent", "che loro preferiscano"],
     ],
+    imperfect: [
+      ["que je préférasse", "che io preferissi"],
+      ["que tu préférasses", "che tu preferissi"],
+      ["qu’il / elle préférât", "che lui / lei preferisse"],
+      ["que nous préférassions", "che noi preferissimo"],
+      ["que vous préférassiez", "che voi preferiste"],
+      ["qu’ils / elles préférassent", "che loro preferissero"],
+    ],
   },
   {
     fr: "finir",
     it: "finire",
     group: "Regolari -ir",
-    forms: [
+    present: [
       ["que je finisse", "che io finisca"],
       ["que tu finisses", "che tu finisca"],
       ["qu’il / elle finisse", "che lui / lei finisca"],
@@ -511,12 +816,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous finissiez", "che voi finiate"],
       ["qu’ils / elles finissent", "che loro finiscano"],
     ],
+    imperfect: [
+      ["que je finisse", "che io finissi"],
+      ["que tu finisses", "che tu finissi"],
+      ["qu’il / elle fînît", "che lui / lei finisse"],
+      ["que nous finissions", "che noi finissimo"],
+      ["que vous finissiez", "che voi finiste"],
+      ["qu’ils / elles finissent", "che loro finissero"],
+    ],
   },
   {
     fr: "choisir",
     it: "scegliere",
     group: "Regolari -ir",
-    forms: [
+    present: [
       ["que je choisisse", "che io scelga"],
       ["que tu choisisses", "che tu scelga"],
       ["qu’il / elle choisisse", "che lui / lei scelga"],
@@ -524,12 +837,20 @@ window.SUBJONCTIF_VERBS = [
       ["que vous choisissiez", "che voi scegliate"],
       ["qu’ils / elles choisissent", "che loro scelgano"],
     ],
+    imperfect: [
+      ["que je choisisse", "che io scegliessi"],
+      ["que tu choisisses", "che tu scegliessi"],
+      ["qu’il / elle choisît", "che lui / lei scegliesse"],
+      ["que nous choisissions", "che noi scegliessimo"],
+      ["que vous choisissiez", "che voi sceglieste"],
+      ["qu’ils / elles choisissent", "che loro scegliessero"],
+    ],
   },
   {
     fr: "vendre",
     it: "vendere",
     group: "Regolari -re",
-    forms: [
+    present: [
       ["que je vende", "che io venda"],
       ["que tu vendes", "che tu venda"],
       ["qu’il / elle vende", "che lui / lei venda"],
@@ -537,18 +858,34 @@ window.SUBJONCTIF_VERBS = [
       ["que vous vendiez", "che voi vendiate"],
       ["qu’ils / elles vendent", "che loro vendano"],
     ],
+    imperfect: [
+      ["que je vendisse", "che io vendessi"],
+      ["que tu vendisses", "che tu vendessi"],
+      ["qu’il / elle vendît", "che lui / lei vendesse"],
+      ["que nous vendissions", "che noi vendessimo"],
+      ["que vous vendissiez", "che voi vendeste"],
+      ["qu’ils / elles vendissent", "che loro vendessero"],
+    ],
   },
   {
     fr: "attendre",
     it: "aspettare",
     group: "Regolari -re",
-    forms: [
+    present: [
       ["que j’attende", "che io aspetti"],
       ["que tu attendes", "che tu aspetti"],
       ["qu’il / elle attende", "che lui / lei aspetti"],
       ["que nous attendions", "che noi aspettiamo"],
       ["que vous attendiez", "che voi aspettiate"],
       ["qu’ils / elles attendent", "che loro aspettino"],
+    ],
+    imperfect: [
+      ["que j’attendisse", "che io aspettassi"],
+      ["que tu attendisses", "che tu aspettassi"],
+      ["qu’il / elle attendît", "che lui / lei aspettasse"],
+      ["que nous attendissions", "che noi aspettassimo"],
+      ["que vous attendissiez", "che voi aspettaste"],
+      ["qu’ils / elles attendissent", "che loro aspettassero"],
     ],
   },
 ];

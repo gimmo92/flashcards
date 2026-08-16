@@ -1,21 +1,27 @@
 const STORE_KEY = "lexique-progress-v1";
 const FUNC_POS = new Set(["PRE", "CON", "PRO:per", "ART:def", "ART:ind", "ADJ:num"]);
 const VOWEL = /^[aeiouàâäæéèêëïîôœùûüyh]/i;
+const SUB_TENSES = [
+  { key: "present", label: "presente", level: "B1" },
+  { key: "imperfect", label: "imperfetto", level: "B2" },
+];
 const SUB_CARDS = (window.SUBJONCTIF_VERBS || []).flatMap((verb, vi) =>
-  verb.forms.map(([fr, it], fi) => ({
-    id: 2000 + vi * 10 + fi,
-    fr,
-    it,
-    pos: "SUB",
-    posIt: "congiuntivo",
-    genre: null,
-    ipa: null,
-    freq: 2000 - vi * 10 - fi,
-    slang: false,
-    level: verb.group.startsWith("Regolari") ? "A2" : "B1",
-    verb: verb.fr,
-    verbIt: verb.it,
-  }))
+  SUB_TENSES.flatMap((tense, ti) =>
+    (verb[tense.key] || []).map(([fr, it], fi) => ({
+      id: 2000 + vi * 20 + ti * 10 + fi,
+      fr,
+      it,
+      pos: "SUB",
+      posIt: `congiuntivo ${tense.label}`,
+      genre: null,
+      ipa: null,
+      freq: 2000 - vi * 20 - ti * 10 - fi,
+      slang: false,
+      level: tense.level,
+      verb: verb.fr,
+      verbIt: verb.it,
+    }))
+  )
 );
 
 const state = {
@@ -255,17 +261,37 @@ function renderBrowse() {
     .join("");
 }
 
+function tenseTable(title, forms) {
+  const rows = (forms || [])
+    .map(([fr, it]) => `<tr><td><strong>${fr}</strong></td><td>${it}</td></tr>`)
+    .join("");
+  return `<div>
+    <h5 class="tense-title">${title}</h5>
+    <table>
+      <thead><tr><th>Francese</th><th>Italiano</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+function verbMatchesQuery(v, q) {
+  if (!q) return true;
+  const inForms = (forms) =>
+    (forms || []).some(
+      ([fr, it]) => fr.toLowerCase().includes(q) || it.toLowerCase().includes(q)
+    );
+  return (
+    v.fr.toLowerCase().includes(q) ||
+    v.it.toLowerCase().includes(q) ||
+    inForms(v.present) ||
+    inForms(v.imperfect)
+  );
+}
+
 function renderSubjonctif() {
   const verbs = window.SUBJONCTIF_VERBS || [];
   const q = $("subj-search").value.trim().toLowerCase();
-  const shown = verbs.filter((v) => {
-    if (!q) return true;
-    return (
-      v.fr.toLowerCase().includes(q) ||
-      v.it.toLowerCase().includes(q) ||
-      v.forms.some(([fr, it]) => fr.toLowerCase().includes(q) || it.toLowerCase().includes(q))
-    );
-  });
+  const shown = verbs.filter((v) => verbMatchesQuery(v, q));
 
   $("subj-count").textContent = `${shown.length} verbi`;
   let lastGroup = "";
@@ -275,22 +301,16 @@ function renderSubjonctif() {
         v.group !== lastGroup
           ? `<h3 class="subj-group">${(lastGroup = v.group)}</h3>`
           : "";
-      const rows = v.forms
-        .map(
-          ([fr, it]) =>
-            `<tr><td><strong>${fr}</strong></td><td>${it}</td></tr>`
-        )
-        .join("");
       return `${groupHead}
         <article class="verb-card">
           <header>
             <h4>${v.fr}</h4>
             <p>${v.it}</p>
           </header>
-          <table>
-            <thead><tr><th>Francese</th><th>Italiano</th></tr></thead>
-            <tbody>${rows}</tbody>
-          </table>
+          <div class="verb-tenses">
+            ${tenseTable("Presente", v.present)}
+            ${tenseTable("Imperfetto", v.imperfect)}
+          </div>
         </article>`;
     })
     .join("");
