@@ -112,6 +112,10 @@ function updatePoolCount() {
 }
 
 function startSession(mode) {
+  if (state.pos === "SUB") {
+    openSubjonctif();
+    return;
+  }
   state.lastMode = mode;
   state.session = pickSession(mode);
   state.index = 0;
@@ -297,6 +301,11 @@ function renderStats() {
   `;
 }
 
+function openSubjonctif() {
+  renderSubjonctif();
+  showScreen("subj");
+}
+
 function bindPills(id, key) {
   $(id).addEventListener("click", (e) => {
     const btn = e.target.closest(".pill");
@@ -304,6 +313,10 @@ function bindPills(id, key) {
     $(id).querySelectorAll(".pill").forEach((p) => p.classList.remove("is-on"));
     btn.classList.add("is-on");
     state[key] = btn.dataset[key];
+    if (key === "pos" && btn.dataset.pos === "SUB") {
+      openSubjonctif();
+      return;
+    }
     updatePoolCount();
     if ($(id).closest("#screen-browse")) renderBrowse();
   });
